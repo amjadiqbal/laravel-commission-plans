@@ -1,0 +1,39 @@
+{
+  "rule": "HYB-003",
+  "title": "bonus rate applies to group volume",
+  "plan": "hybrid",
+  "distributors": [
+    {
+      "key": "a"
+    },
+    {
+      "key": "b",
+      "sponsor": "a"
+    }
+  ],
+  "sales": [
+    {
+      "by": "a",
+      "cents": 10000,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "b",
+      "cents": 150000,
+      "at": "2026-11-10"
+    }
+  ],
+  "expect": [
+    {
+      "to": "a",
+      "rule": "unilevel.level.1",
+      "cents": 7500
+    },
+    {
+      "to": "a",
+      "rule": "hybrid.rank_bonus",
+      "cents": 1500
+    }
+  ],
+  "period": "2026-11"
+}

@@ -1,0 +1,43 @@
+{
+  "rule": "UNI-003",
+  "title": "unqualified sponsor earns nothing, no compression",
+  "plan": "unilevel",
+  "distributors": [
+    {
+      "key": "a"
+    },
+    {
+      "key": "b",
+      "sponsor": "a"
+    },
+    {
+      "key": "c",
+      "sponsor": "b"
+    }
+  ],
+  "sales": [
+    {
+      "by": "a",
+      "cents": 4999,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "b",
+      "cents": 5000,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "c",
+      "cents": 10000,
+      "at": "2026-11-10"
+    }
+  ],
+  "expect": [
+    {
+      "to": "b",
+      "rule": "unilevel.level.1",
+      "cents": 500
+    }
+  ],
+  "period": "2026-11"
+}

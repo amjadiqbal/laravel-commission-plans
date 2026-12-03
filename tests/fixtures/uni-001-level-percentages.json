@@ -1,0 +1,77 @@
+{
+  "rule": "UNI-001",
+  "title": "per-level percentages",
+  "plan": "unilevel",
+  "distributors": [
+    {
+      "key": "a"
+    },
+    {
+      "key": "b",
+      "sponsor": "a"
+    },
+    {
+      "key": "c",
+      "sponsor": "b"
+    },
+    {
+      "key": "d",
+      "sponsor": "c"
+    }
+  ],
+  "sales": [
+    {
+      "by": "a",
+      "cents": 5000,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "b",
+      "cents": 5000,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "c",
+      "cents": 20000,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "d",
+      "cents": 10000,
+      "at": "2026-11-10"
+    }
+  ],
+  "expect": [
+    {
+      "to": "a",
+      "rule": "unilevel.level.1",
+      "cents": 250
+    },
+    {
+      "to": "a",
+      "rule": "unilevel.level.2",
+      "cents": 600
+    },
+    {
+      "to": "a",
+      "rule": "unilevel.level.3",
+      "cents": 200
+    },
+    {
+      "to": "b",
+      "rule": "unilevel.level.1",
+      "cents": 1000
+    },
+    {
+      "to": "b",
+      "rule": "unilevel.level.2",
+      "cents": 300
+    },
+    {
+      "to": "c",
+      "rule": "unilevel.level.1",
+      "cents": 500
+    }
+  ],
+  "period": "2026-11"
+}

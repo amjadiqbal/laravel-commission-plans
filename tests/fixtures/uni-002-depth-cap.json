@@ -1,0 +1,101 @@
+{
+  "rule": "UNI-002",
+  "title": "level 4 and deeper not paid",
+  "plan": "unilevel",
+  "distributors": [
+    {
+      "key": "a"
+    },
+    {
+      "key": "b",
+      "sponsor": "a"
+    },
+    {
+      "key": "c",
+      "sponsor": "b"
+    },
+    {
+      "key": "d",
+      "sponsor": "c"
+    },
+    {
+      "key": "e",
+      "sponsor": "d"
+    }
+  ],
+  "sales": [
+    {
+      "by": "a",
+      "cents": 5000,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "b",
+      "cents": 5000,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "c",
+      "cents": 5000,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "d",
+      "cents": 5000,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "e",
+      "cents": 5000,
+      "at": "2026-11-10"
+    }
+  ],
+  "expect": [
+    {
+      "to": "a",
+      "rule": "unilevel.level.1",
+      "cents": 250
+    },
+    {
+      "to": "a",
+      "rule": "unilevel.level.2",
+      "cents": 150
+    },
+    {
+      "to": "a",
+      "rule": "unilevel.level.3",
+      "cents": 100
+    },
+    {
+      "to": "b",
+      "rule": "unilevel.level.1",
+      "cents": 250
+    },
+    {
+      "to": "b",
+      "rule": "unilevel.level.2",
+      "cents": 150
+    },
+    {
+      "to": "b",
+      "rule": "unilevel.level.3",
+      "cents": 100
+    },
+    {
+      "to": "c",
+      "rule": "unilevel.level.1",
+      "cents": 250
+    },
+    {
+      "to": "c",
+      "rule": "unilevel.level.2",
+      "cents": 150
+    },
+    {
+      "to": "d",
+      "rule": "unilevel.level.1",
+      "cents": 250
+    }
+  ],
+  "period": "2026-11"
+}

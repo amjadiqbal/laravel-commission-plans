@@ -1,0 +1,61 @@
+{
+  "rule": "BIN-005",
+  "title": "leg volume includes the whole subtree",
+  "plan": "binary",
+  "distributors": [
+    {
+      "key": "a"
+    },
+    {
+      "key": "b",
+      "parent": "a",
+      "leg": "left"
+    },
+    {
+      "key": "d",
+      "parent": "b",
+      "leg": "left"
+    },
+    {
+      "key": "e",
+      "parent": "d",
+      "leg": "left"
+    },
+    {
+      "key": "c",
+      "parent": "a",
+      "leg": "right"
+    }
+  ],
+  "sales": [
+    {
+      "by": "a",
+      "cents": 5000,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "e",
+      "cents": 12000,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "c",
+      "cents": 12000,
+      "at": "2026-11-10"
+    }
+  ],
+  "expect": [
+    {
+      "to": "a",
+      "rule": "binary.matched",
+      "cents": 1200
+    }
+  ],
+  "expect_carry": {
+    "a": {
+      "left": 0,
+      "right": 0
+    }
+  },
+  "period": "2026-11"
+}

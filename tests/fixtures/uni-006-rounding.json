@@ -1,0 +1,52 @@
+{
+  "rule": "UNI-006",
+  "title": "floor once per payee and level (not per sale)",
+  "plan": "unilevel",
+  "distributors": [
+    {
+      "key": "a"
+    },
+    {
+      "key": "b1",
+      "sponsor": "a"
+    },
+    {
+      "key": "b2",
+      "sponsor": "a"
+    },
+    {
+      "key": "b3",
+      "sponsor": "a"
+    }
+  ],
+  "sales": [
+    {
+      "by": "a",
+      "cents": 5000,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "b1",
+      "cents": 3333,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "b2",
+      "cents": 3333,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "b3",
+      "cents": 3333,
+      "at": "2026-11-10"
+    }
+  ],
+  "expect": [
+    {
+      "to": "a",
+      "rule": "unilevel.level.1",
+      "cents": 499
+    }
+  ],
+  "period": "2026-11"
+}

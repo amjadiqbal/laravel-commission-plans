@@ -1,0 +1,45 @@
+{
+  "rule": "BIN-004",
+  "title": "below minimum personal volume: no pay, volume kept",
+  "plan": "binary",
+  "distributors": [
+    {
+      "key": "a"
+    },
+    {
+      "key": "b",
+      "parent": "a",
+      "leg": "left"
+    },
+    {
+      "key": "c",
+      "parent": "a",
+      "leg": "right"
+    }
+  ],
+  "sales": [
+    {
+      "by": "a",
+      "cents": 4000,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "b",
+      "cents": 30000,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "c",
+      "cents": 20000,
+      "at": "2026-11-10"
+    }
+  ],
+  "expect": [],
+  "expect_carry": {
+    "a": {
+      "left": 30000,
+      "right": 20000
+    }
+  },
+  "period": "2026-11"
+}

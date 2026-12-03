@@ -1,0 +1,51 @@
+{
+  "rule": "BIN-001",
+  "title": "10% of matched weaker leg",
+  "plan": "binary",
+  "distributors": [
+    {
+      "key": "a"
+    },
+    {
+      "key": "b",
+      "parent": "a",
+      "leg": "left"
+    },
+    {
+      "key": "c",
+      "parent": "a",
+      "leg": "right"
+    }
+  ],
+  "sales": [
+    {
+      "by": "a",
+      "cents": 5000,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "b",
+      "cents": 30000,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "c",
+      "cents": 20000,
+      "at": "2026-11-10"
+    }
+  ],
+  "expect": [
+    {
+      "to": "a",
+      "rule": "binary.matched",
+      "cents": 2000
+    }
+  ],
+  "expect_carry": {
+    "a": {
+      "left": 10000,
+      "right": 0
+    }
+  },
+  "period": "2026-11"
+}

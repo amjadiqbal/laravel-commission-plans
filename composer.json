@@ -1,0 +1,42 @@
+{
+    "name": "amjadiqbal/laravel-commission-plans",
+    "description": "Open, tested commission-plan engine for legitimate direct-selling companies on Laravel: unilevel, binary and hybrid rank-bonus plans driven only by retail sales volume, genealogy, monthly payout runs with dry-run report, CSV export and a small distributor back office.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["amjadiqbal", "laravel", "laravel-package", "commission", "compensation-plan", "direct-selling", "unilevel", "binary-plan", "genealogy", "payouts"],
+    "homepage": "https://github.com/amjadiqbal/laravel-commission-plans",
+    "authors": [{"name": "Amjad Iqbal", "homepage": "https://amjad.com.pk", "role": "Developer"}],
+    "support": {
+        "issues": "https://github.com/amjadiqbal/laravel-commission-plans/issues",
+        "source": "https://github.com/amjadiqbal/laravel-commission-plans"
+    },
+    "require": {
+        "php": "^8.3",
+        "ext-json": "*",
+        "illuminate/console": "^12.0|^13.0",
+        "illuminate/database": "^12.0|^13.0",
+        "illuminate/http": "^12.0|^13.0",
+        "illuminate/routing": "^12.0|^13.0",
+        "illuminate/support": "^12.0|^13.0",
+        "illuminate/view": "^12.0|^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0|^11.0",
+        "phpunit/phpunit": "^11.0|^12.0"
+    },
+    "autoload": {
+        "psr-4": {"AmjadIqbal\\CommissionPlans\\": "src/"}
+    },
+    "autoload-dev": {
+        "psr-4": {"AmjadIqbal\\CommissionPlans\\Tests\\": "tests/"}
+    },
+    "extra": {
+        "laravel": {
+            "providers": ["AmjadIqbal\\CommissionPlans\\CommissionPlansServiceProvider"]
+        }
+    },
+    "scripts": {"test": "phpunit"},
+    "config": {"sort-packages": true},
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

@@ -1,0 +1,65 @@
+{
+  "rule": "BIN-006",
+  "title": "own sales never count in own legs",
+  "plan": "binary",
+  "distributors": [
+    {
+      "key": "a"
+    },
+    {
+      "key": "b",
+      "parent": "a",
+      "leg": "left"
+    },
+    {
+      "key": "d",
+      "parent": "b",
+      "leg": "left"
+    },
+    {
+      "key": "e",
+      "parent": "b",
+      "leg": "right"
+    }
+  ],
+  "sales": [
+    {
+      "by": "a",
+      "cents": 5000,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "b",
+      "cents": 20000,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "d",
+      "cents": 5000,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "e",
+      "cents": 5000,
+      "at": "2026-11-10"
+    }
+  ],
+  "expect": [
+    {
+      "to": "b",
+      "rule": "binary.matched",
+      "cents": 500
+    }
+  ],
+  "expect_carry": {
+    "b": {
+      "left": 0,
+      "right": 0
+    },
+    "a": {
+      "left": 30000,
+      "right": 0
+    }
+  },
+  "period": "2026-11"
+}

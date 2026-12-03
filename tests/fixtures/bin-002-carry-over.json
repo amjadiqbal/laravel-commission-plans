@@ -1,0 +1,57 @@
+{
+  "rule": "BIN-002",
+  "title": "unmatched volume from last period carries in",
+  "plan": "binary",
+  "distributors": [
+    {
+      "key": "a"
+    },
+    {
+      "key": "b",
+      "parent": "a",
+      "leg": "left"
+    },
+    {
+      "key": "c",
+      "parent": "a",
+      "leg": "right"
+    }
+  ],
+  "sales": [
+    {
+      "by": "a",
+      "cents": 5000,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "b",
+      "cents": 5000,
+      "at": "2026-11-10"
+    },
+    {
+      "by": "c",
+      "cents": 20000,
+      "at": "2026-11-10"
+    }
+  ],
+  "carry": {
+    "a": {
+      "left": 10000,
+      "right": 0
+    }
+  },
+  "expect": [
+    {
+      "to": "a",
+      "rule": "binary.matched",
+      "cents": 1500
+    }
+  ],
+  "expect_carry": {
+    "a": {
+      "left": 0,
+      "right": 5000
+    }
+  },
+  "period": "2026-11"
+}

@@ -1,0 +1,49 @@
+{
+  "rule": "UNI-005",
+  "title": "only sales inside the calendar month count",
+  "plan": "unilevel",
+  "distributors": [
+    {
+      "key": "a"
+    },
+    {
+      "key": "b",
+      "sponsor": "a"
+    }
+  ],
+  "sales": [
+    {
+      "by": "a",
+      "cents": 5000,
+      "at": "2026-11-01"
+    },
+    {
+      "by": "b",
+      "cents": 10000,
+      "at": "2026-10-31"
+    },
+    {
+      "by": "b",
+      "cents": 10000,
+      "at": "2026-11-01"
+    },
+    {
+      "by": "b",
+      "cents": 10000,
+      "at": "2026-11-30"
+    },
+    {
+      "by": "b",
+      "cents": 10000,
+      "at": "2026-12-01"
+    }
+  ],
+  "expect": [
+    {
+      "to": "a",
+      "rule": "unilevel.level.1",
+      "cents": 1000
+    }
+  ],
+  "period": "2026-11"
+}

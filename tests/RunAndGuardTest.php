@@ -226,4 +226,14 @@ class RunAndGuardTest extends TestCase
         // carry left 10000 + 0, right 10000 -> matched 10000 -> 1000
         $this->assertSame(1000, $nov->totalCents());
     }
+
+    public function test_demo_seed_creates_a_downline_and_refuses_to_run_twice(): void
+    {
+        $this->assertSame(0, Artisan::call('commissions:demo-seed', ['--month' => '2026-11']));
+        $this->assertSame(10, Distributor::count());
+        $this->assertGreaterThan(0, PayoutEngine::fromConfig()->dryRun('2026-11', 'unilevel')->totalCents());
+        $this->assertGreaterThan(0, PayoutEngine::fromConfig()->dryRun('2026-11', 'binary')->totalCents());
+        $this->assertGreaterThan(0, PayoutEngine::fromConfig()->dryRun('2026-11', 'hybrid')->totalCents());
+        $this->assertSame(1, Artisan::call('commissions:demo-seed'));
+    }
 }

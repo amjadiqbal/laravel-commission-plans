@@ -1,0 +1,36 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- laravel-commission-plans: a genealogy (sponsor -> 2 -> 4, the earning upline path in the accent) over a payout ledger. -->
+  <defs>
+    <linearGradient id="iconbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#0A2A33"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#iconbg)"/>
+  <!-- genealogy links: grey, with the earning upline path (sponsor -> right leg -> leaf) in the accent -->
+  <g stroke="#475569" stroke-width="10" stroke-linecap="round" fill="none">
+    <path d="M256 112 L160 200"/>
+    <path d="M160 200 L104 288"/>
+    <path d="M160 200 L216 288"/>
+    <path d="M352 200 L296 288"/>
+  </g>
+  <g stroke="#22D3EE" stroke-width="12" stroke-linecap="round" fill="none">
+    <path d="M256 112 L352 200"/>
+    <path d="M352 200 L408 288"/>
+  </g>
+  <!-- nodes -->
+  <circle cx="256" cy="112" r="38" fill="#22D3EE"/>
+  <circle cx="160" cy="200" r="30" fill="#94A3B8"/>
+  <circle cx="352" cy="200" r="30" fill="#22D3EE"/>
+  <circle cx="104" cy="288" r="24" fill="#64748B"/>
+  <circle cx="216" cy="288" r="24" fill="#64748B"/>
+  <circle cx="296" cy="288" r="24" fill="#94A3B8"/>
+  <circle cx="408" cy="288" r="24" fill="#22D3EE"/>
+  <!-- payout ledger -->
+  <rect x="56" y="336" width="400" height="128" rx="26" fill="#1E293B"/>
+  <rect x="88" y="366" width="128" height="20" rx="10" fill="#94A3B8"/>
+  <rect x="336" y="366" width="88" height="20" rx="10" fill="#22D3EE"/>
+  <path d="M88 400 H424" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+  <rect x="88" y="414" width="96" height="20" rx="10" fill="#64748B"/>
+  <rect x="364" y="414" width="60" height="20" rx="10" fill="#22D3EE"/>
+</svg>

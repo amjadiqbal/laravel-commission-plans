@@ -1,9 +1,9 @@
 @extends('commission-plans::layout')
 @section('title', 'My team')
 @section('content')
-<h1>{{ $me->name }}</h1>
+<h1 translate="no">{{ $me->name }}</h1>
 <div class="card">
-  <h2>My downline</h2>
+  <h2>My Downline</h2>
   @forelse ($levels as $level => $ids)
     <p class="muted" style="margin:.5rem 0 .25rem">Level {{ $level }} · {{ count($ids) }} {{ \Illuminate\Support\Str::plural('member', count($ids)) }}</p>
     <ul style="margin:0;padding-left:1.25rem">@foreach ($ids as $id)<li>{{ $people[$id]->name }}</li>@endforeach</ul>
@@ -12,7 +12,7 @@
   @endforelse
 </div>
 <div class="card">
-  <h2>My commissions</h2>
+  <h2>My Commissions</h2>
   @if ($lines->isEmpty())
     <p class="empty">No finalized payouts yet.</p>
   @else

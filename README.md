@@ -1,6 +1,15 @@
 # Laravel Commission Plans
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="art/banner-dark.png">
+    <img alt="Laravel Commission Plans. Sales in, paid out: PayoutEngine dryRun('2026-11', 'binary') and the back office's dry-run ledger it produces (demo data: three distributors, binary.matched at 10%, total 102.00)" src="art/banner-light.png" width="100%">
+  </picture>
+</p>
+
 An open, tested commission-plan engine for **legitimate direct-selling companies** on Laravel. Unilevel, binary and a hybrid rank-bonus plan, a genealogy, a monthly payout run with a dry-run report, CSV export, and a small distributor back office. You own the code; there are no per-distributor fees.
+
+<p align="center"><img alt="Demo with sample data: a demo distributor's downline by level, then Payout Runs, where a binary dry run for 2026-11 lists each distributor's matched commission before anything is saved" src="art/demo.gif" width="100%"></p>
 
 ## What it will and will not do
 

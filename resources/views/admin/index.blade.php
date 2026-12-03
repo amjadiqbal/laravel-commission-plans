@@ -8,8 +8,8 @@
   <h2>Calculate a Run</h2>
   <form method="post" action="{{ route('commission-plans.admin.preview') }}" class="row" onsubmit="this.querySelector('button').disabled=true">
     @csrf
-    <div><label for="period">Period (YYYY-MM)</label><input id="period" aria-describedby="period-error" name="period" autocomplete="off" spellcheck="false" inputmode="numeric" placeholder="2026-11…" value="{{ old('period', now()->subMonth()->format('Y-m')) }}" required pattern="\d{4}-(0[1-9]|1[0-2])"></div>
-    <div><label for="plan">Plan</label><select id="plan" name="plan">@foreach (['unilevel','binary','hybrid'] as $p)<option value="{{ $p }}" @selected(old('plan')===$p)>{{ $p }}</option>@endforeach</select></div>
+    <div><label for="period">Period (YYYY-MM)</label><input id="period" aria-describedby="period-error" name="period" autocomplete="off" spellcheck="false" inputmode="numeric" placeholder="2026-11…" value="{{ old('period', $report?->period ?? now()->subMonth()->format('Y-m')) }}" required pattern="\d{4}-(0[1-9]|1[0-2])"></div>
+    <div><label for="plan">Plan</label><select id="plan" name="plan">@foreach (['unilevel','binary','hybrid'] as $p)<option value="{{ $p }}" @selected(old('plan', $report?->plan)===$p)>{{ $p }}</option>@endforeach</select></div>
     <button type="submit">Run Dry Run</button>
   </form>
 </div>

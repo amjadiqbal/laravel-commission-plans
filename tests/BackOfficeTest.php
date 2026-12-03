@@ -58,4 +58,18 @@ class BackOfficeTest extends TestCase
         $this->actingAs($u)->post('/commission-plans/admin/finalize', ['period' => '2026-11', 'plan' => 'unilevel'])->assertRedirect();
         $this->actingAs($u)->get('/commission-plans/admin/runs/1/csv')->assertOk()->assertHeader('Content-Type', 'text/csv; charset=UTF-8');
     }
+
+    public function test_dry_run_keeps_the_submitted_plan_selected(): void
+    {
+        $this->seedTeam();
+        Gate::define('manage-commission-plans', fn () => true);
+        foreach (['Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery', 'Illuminate\\Foundation\\Http\\Middleware\\ValidateCsrfToken', 'Illuminate\\Foundation\\Http\\Middleware\\VerifyCsrfToken'] as $csrf) {
+            if (class_exists($csrf)) {
+                $this->withoutMiddleware($csrf);
+            }
+        }
+        $this->actingAs(new GenericUser(['id' => 1, 'email' => 'alice@example.test']))
+            ->post('/commission-plans/admin/preview', ['period' => '2026-11', 'plan' => 'binary'])
+            ->assertOk()->assertSee('<option value="binary" selected>', false);
+    }
 }
